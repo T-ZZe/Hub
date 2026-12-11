@@ -1,0 +1,63 @@
+# ============================================================
+#  HubCore - configuration
+#  Les textes utilisent le format MiniMessage :
+#  https://docs.advntr.dev/minimessage/format.html
+#  Apres modification : /hub reload (les mondes necessitent un redemarrage)
+# ============================================================
+
+hub:
+  world: hub                 # Nom du monde du Hub (monde vide)
+  teleport-on-join: true     # Envoyer les joueurs au Hub quand ils se connectent
+
+# Parametres communs a tous les mondes vides (Hub, FFA, Event)
+void-worlds:
+  lock-day: true             # Fige le temps a midi et supprime la pluie
+  platform:
+    enabled: true            # Petite plateforme de depart (sinon le monde est 100% vide)
+    material: SMOOTH_STONE
+    radius: 10
+    y: 64                    # Le point d'apparition sera a y + 1
+
+# Modes de jeu : chaque mode possede un monde dedie.
+# type : VOID (monde vide) ou NORMAL (monde classique avec generation)
+modes:
+  hardcore:
+    world: hardcore
+    type: NORMAL
+    display-name: "<dark_red>Hardcore"
+  ffa:
+    world: ffa
+    type: VOID
+    display-name: "<gold>FFA"
+  event:
+    world: event
+    type: VOID
+    display-name: "<dark_purple>Event"
+
+# PNJ du Hub (la cle correspond a l'identifiant du mode)
+npcs:
+  click-cooldown-ms: 1000
+  hardcore:
+    entity: wither_skeleton
+    name: "<dark_red><bold>Hardcore"
+  ffa:
+    entity: breeze
+    name: "<gold><bold>FFA"
+  event:
+    entity: enderman
+    name: "<dark_purple><bold>Event"
+
+messages:
+  prefix: "<dark_gray>[<aqua>Hub</aqua>]</dark_gray> "
+  no-permission: "<red>Vous n'avez pas la permission."
+  players-only: "<red>Cette commande est reservee aux joueurs."
+  usage: "<yellow>Utilisation : <white>/hub [npc <nom> | remove <nom> | reload]"
+  unknown-mode: "<red>PNJ inconnu : <white><name></white>. Disponibles : <white><list></white>"
+  not-in-hub: "<red>Vous devez etre dans le monde du Hub pour faire cela."
+  npc-created: "<green>PNJ <white><name></white> place a votre position."
+  npc-removed: "<green>PNJ <white><name></white> supprime."
+  npc-not-found: "<red>Aucun PNJ <white><name></white> n'est enregistre."
+  reloaded: "<green>Configuration rechargee, PNJ mis a jour."
+  world-unavailable: "<red>Ce monde n'est pas disponible pour le moment."
+  teleported: "<gray>Teleportation vers <mode><gray>..."
+  hub-teleport: "<gray>Retour au Hub."
