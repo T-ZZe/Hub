@@ -1,0 +1,89 @@
+# ============================================================
+#  HubCore - configuration
+#  Les textes utilisent le format MiniMessage :
+#  https://docs.advntr.dev/minimessage/format.html
+#  Apres modification : /hub reload (les mondes necessitent un redemarrage)
+# ============================================================
+
+hub:
+  world: hub                  # Nom du monde du Hub (monde vide)
+  teleport-on-join: true      # Envoyer les joueurs au Hub quand ils se connectent
+  teleport-delay-seconds: 5   # Attente avant /hub (0 = instantane). Annule si le joueur bouge ou prend un degat.
+
+# Systeme de combat (la configuration complete via /combat arrive a l'etape 3)
+combat:
+  enabled: true
+  duration-seconds: 30        # Duree du combat apres avoir tape/ete tape par un joueur
+  modes: [hardcore]           # Modes dans lesquels le combat est actif
+
+# Parametres communs a tous les mondes vides (Hub, FFA, Event)
+void-worlds:
+  lock-day: true              # Fige le temps a midi et supprime la pluie
+  platform:
+    enabled: true             # Petite plateforme de depart (sinon le monde est 100% vide)
+    material: SMOOTH_STONE
+    radius: 10
+    y: 64                     # Le point d'apparition sera a y + 1
+
+# Modes de jeu : chaque mode possede un monde dedie.
+# type : VOID (monde vide) ou NORMAL (monde classique avec generation)
+modes:
+  hardcore:
+    world: hardcore
+    type: NORMAL
+    display-name: "<dark_red>Hardcore"
+  ffa:
+    world: ffa
+    type: VOID
+    display-name: "<gold>FFA"
+  event:
+    world: event
+    type: VOID
+    display-name: "<dark_purple>Event"
+
+# PNJ du Hub (la cle correspond a l'identifiant du mode)
+#  entity     : type d'entite (wither_skeleton, breeze, enderman, ...)
+#  name       : nom affiche, <players> = nombre de joueurs dans le mode
+#  glow-color : couleur du halo lumineux (dark_red, gold, dark_purple, aqua, ...)
+#  scale      : taille (1.0 = normale, 2.5 = 2,5x plus grand, max 16)
+npcs:
+  click-cooldown-ms: 1000
+  hardcore:
+    entity: wither_skeleton
+    name: "<dark_red><bold>Hardcore <reset><dark_gray>[<white><players></white>]"
+    glow-color: dark_red
+    scale: 2.5
+  ffa:
+    entity: breeze
+    name: "<gold><bold>FFA <reset><dark_gray>[<white><players></white>]"
+    glow-color: gold
+    scale: 1.0
+  event:
+    entity: enderman
+    name: "<dark_purple><bold>Event <reset><dark_gray>[<white><players></white>]"
+    glow-color: dark_purple
+    scale: 1.0
+
+messages:
+  prefix: "<dark_gray>[<aqua>Hub</aqua>]</dark_gray> "
+  no-permission: "<red>Vous n'avez pas la permission."
+  players-only: "<red>Cette commande est reservee aux joueurs."
+  usage: "<yellow>Utilisation : <white>/hub [npc <nom> | remove <nom> | reload]"
+  unknown-mode: "<red>PNJ inconnu : <white><name></white>. Disponibles : <white><list></white>"
+  not-in-hub: "<red>Vous devez etre dans le monde du Hub pour faire cela."
+  npc-created: "<green>PNJ <white><name></white> place a votre position."
+  npc-removed: "<green>PNJ <white><name></white> supprime."
+  npc-not-found: "<red>Aucun PNJ <white><name></white> n'est enregistre."
+  reloaded: "<green>Configuration rechargee, PNJ mis a jour."
+  world-unavailable: "<red>Ce monde n'est pas disponible pour le moment."
+  teleported: "<gray>Teleportation vers <mode><gray>..."
+  hub-teleport: "<gray>Retour au Hub."
+  already-in-hub: "<red>Vous etes deja au Hub."
+  combat-blocked: "<red>Vous etes en combat ! Impossible de retourner au Hub pendant encore <white><seconds>s</white>."
+  teleport-countdown-start: "<yellow>Retour au Hub dans <white><seconds>s</white>. <gray>Ne bougez pas !"
+  teleport-already-pending: "<red>Une teleportation est deja en cours."
+  teleport-cancelled-move: "<red>Teleportation annulee : vous avez bouge."
+  teleport-cancelled-damage: "<red>Teleportation annulee : vous avez subi des degats."
+  teleport-cancelled-combat: "<red>Teleportation annulee : vous etes entre en combat."
+  # Sans prefix (affiche dans la barre d'action)
+  countdown-actionbar: "<yellow>Retour au Hub dans <white><seconds>s</white> <gray>- ne bougez pas"

@@ -1,0 +1,35 @@
+name: HubCore
+version: 1.1.0
+main: fr.hubcore.HubCore
+api-version: '1.21'
+description: Hub central avec PNJ pour acceder aux modes de jeu (Hardcore, FFA, Event).
+authors: [VotreNom]
+load: POSTWORLD
+
+commands:
+  hub:
+    description: Retour au Hub et gestion des PNJ du Hub.
+    usage: /hub [npc <nom> | remove <nom> | reload]
+    aliases: [lobby]
+
+permissions:
+  hubcore.admin:
+    description: Toutes les permissions d'administration de HubCore.
+    default: op
+    children:
+      hubcore.npc: true
+      hubcore.reload: true
+      hubcore.build: true
+      hubcore.bypass.delay: true
+  hubcore.npc:
+    description: Creer et supprimer les PNJ du Hub.
+    default: op
+  hubcore.reload:
+    description: Recharger la configuration.
+    default: op
+  hubcore.build:
+    description: Construire dans le Hub (necessite aussi le mode creatif).
+    default: op
+  hubcore.bypass.delay:
+    description: Retour au Hub instantane (sans les secondes d'attente).
+    default: op
