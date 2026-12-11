@@ -1,0 +1,113 @@
+# ============================================================
+#  HubCore - configuration (fichier de base)
+#  Les reglages modifiables en jeu (/hardcore et /combat) sont
+#  sauvegardes a part dans settings.yml.
+#  Textes en MiniMessage : https://docs.advntr.dev/minimessage/format.html
+#  Apres modification : /hub reload (les mondes necessitent un redemarrage)
+# ============================================================
+config-version: 3
+
+hub:
+  world: hub                  # Nom du monde du Hub (monde vide)
+  teleport-on-join: true      # Envoyer les joueurs au Hub quand ils se connectent
+  teleport-delay-seconds: 5   # Attente avant /hub (0 = instantane). Annule si le joueur bouge ou prend un degat.
+
+# Modes ou s'appliquent le combat, les objets interdits, les limites d'inventaire,
+# le Nether/End et le filtrage des entites (reglables via /combat)
+combat:
+  modes: [hardcore]
+  # Types d'entites qui ne peuvent jamais entrer dans le monde Hardcore (ex: [ENDERMAN, WITHER])
+  blocked-entities: []
+
+hardcore:
+  # MODE   : le joueur ne peut plus rejoindre le Hardcore pendant la duree du ban (il reste sur le serveur)
+  # SERVER : le joueur est expulse et ne peut plus se connecter au serveur pendant la duree du ban
+  ban-scope: MODE
+
+# Parametres communs a tous les mondes vides (Hub, FFA, Event)
+void-worlds:
+  lock-day: true              # Fige le temps a midi et supprime la pluie
+  platform:
+    enabled: true             # Petite plateforme de depart (sinon le monde est 100% vide)
+    material: SMOOTH_STONE
+    radius: 10
+    y: 64                     # Le point d'apparition sera a y + 1
+
+# Modes de jeu : chaque mode possede un monde dedie.
+# type : VOID (monde vide) ou NORMAL (monde classique avec generation)
+# Le Hardcore cree aussi hardcore_nether et hardcore_the_end.
+modes:
+  hardcore:
+    world: hardcore
+    type: NORMAL
+    display-name: "<dark_red>Hardcore"
+  ffa:
+    world: ffa
+    type: VOID
+    display-name: "<gold>FFA"
+  event:
+    world: event
+    type: VOID
+    display-name: "<dark_purple>Event"
+
+# PNJ du Hub (la cle correspond a l'identifiant du mode)
+#  entity     : type d'entite (wither_skeleton, breeze, enderman, ...)
+#  name       : nom affiche, <players> = nombre de joueurs dans le mode
+#  glow-color : couleur du halo ("auto" = meme couleur que le nom, ou dark_red, gold, aqua...)
+#  scale      : taille (1.0 = normale, 5.0 = 5x plus grand, max 16)
+npcs:
+  click-cooldown-ms: 1000
+  hardcore:
+    entity: wither_skeleton
+    name: "<dark_red><bold>Hardcore <reset><dark_gray>[<white><players></white>]"
+    glow-color: auto
+    scale: 5.0
+  ffa:
+    entity: breeze
+    name: "<gold><bold>FFA <reset><dark_gray>[<white><players></white>]"
+    glow-color: auto
+    scale: 1.0
+  event:
+    entity: enderman
+    name: "<dark_purple><bold>Event <reset><dark_gray>[<white><players></white>]"
+    glow-color: auto
+    scale: 1.0
+
+messages:
+  prefix: "<dark_gray>[<aqua>Hub</aqua>]</dark_gray> "
+  no-permission: "<red>Vous n'avez pas la permission."
+  players-only: "<red>Cette commande est réservée aux joueurs."
+  usage: "<yellow>Utilisation : <white>/hub [npc <nom> | remove <nom> | reload]"
+  unknown-mode: "<red>PNJ inconnu : <white><name></white>. Disponibles : <white><list></white>"
+  not-in-hub: "<red>Vous devez être dans le monde du Hub pour faire cela."
+  npc-created: "<green>PNJ <white><name></white> placé à votre position."
+  npc-removed: "<green>PNJ <white><name></white> supprimé."
+  npc-not-found: "<red>Aucun PNJ <white><name></white> n'est enregistré."
+  reloaded: "<green>Configuration rechargée, PNJ mis à jour."
+  world-unavailable: "<red>Ce monde n'est pas disponible pour le moment."
+  teleported: "<gray>Téléportation vers <mode><gray>..."
+  hub-teleport: "<gray>Retour au Hub."
+  already-in-hub: "<red>Vous êtes déjà au Hub."
+  combat-blocked: "<red>Vous êtes en combat ! Impossible de retourner au Hub pendant encore <white><seconds>s</white>."
+  teleport-countdown-start: "<yellow>Retour au Hub dans <white><seconds>s</white>. <gray>Ne bougez pas !"
+  teleport-already-pending: "<red>Une téléportation est déjà en cours."
+  teleport-cancelled-move: "<red>Téléportation annulée : vous avez bougé."
+  teleport-cancelled-damage: "<red>Téléportation annulée : vous avez subi des dégâts."
+  teleport-cancelled-combat: "<red>Téléportation annulée : vous êtes entré en combat."
+  # --- Hardcore ---
+  hardcore-banned: "<red>Vous êtes banni du Hardcore pendant encore <white><time></white>."
+  hardcore-death: "<red>Vous êtes mort en Hardcore ! <gray>Retour possible dans <white><time></white>."
+  hardcore-unbanned: "<green><name> peut de nouveau jouer en Hardcore."
+  hardcore-not-banned: "<red><name> n'est pas banni du Hardcore."
+  hardcore-usage: "<yellow>Utilisation : <white>/hardcore [unban <joueur>]"
+  # --- Combat ---
+  combat-quit: "<red><player> s'est déconnecté en plein combat !"
+  item-forbidden: "<red>Vous ne pouvez pas utiliser <white><item></white> en combat."
+  limit-pickup: "<red>Limite atteinte : vous ne pouvez pas porter plus de <white><max> <item></white>."
+  limit-dropped: "<yellow>Vous portiez trop de <white><item></white> : l'excédent a été lâché (max <max>)."
+  nether-disabled: "<red>Le Nether est désactivé."
+  end-disabled: "<red>L'End est désactivé."
+  dimension-closed: "<yellow>Cette dimension vient d'être fermée : vous avez été ramené au spawn."
+  # Sans prefix (barre d'action / kick)
+  countdown-actionbar: "<yellow>Retour au Hub dans <white><seconds>s</white> <gray>- ne bougez pas"
+  hardcore-kick: "<red>Vous êtes mort en Hardcore !<newline><gray>Retour possible dans <white><time></white>."

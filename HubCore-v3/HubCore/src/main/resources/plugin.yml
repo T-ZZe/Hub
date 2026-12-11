@@ -1,0 +1,53 @@
+name: HubCore
+version: 1.2.0
+main: fr.hubcore.HubCore
+api-version: '1.21'
+description: Hub central avec PNJ pour acceder aux modes de jeu (Hardcore, FFA, Event).
+authors: [VotreNom]
+load: POSTWORLD
+
+commands:
+  hub:
+    description: Retour au Hub (5 s) et gestion des PNJ du Hub.
+    usage: /hub [npc <nom> | remove <nom> | reload]
+    aliases: [lobby]
+  hardcore:
+    description: Configuration du bannissement Hardcore.
+    usage: /hardcore [unban <joueur>]
+    permission: hubcore.hardcore
+  combat:
+    description: Configuration du systeme de combat.
+    usage: /combat
+    permission: hubcore.combat
+
+permissions:
+  hubcore.admin:
+    description: Toutes les permissions d'administration de HubCore.
+    default: op
+    children:
+      hubcore.npc: true
+      hubcore.reload: true
+      hubcore.build: true
+      hubcore.hardcore: true
+      hubcore.combat: true
+  hubcore.npc:
+    description: Creer et supprimer les PNJ du Hub.
+    default: op
+  hubcore.reload:
+    description: Recharger la configuration.
+    default: op
+  hubcore.build:
+    description: Construire dans le Hub (necessite aussi le mode creatif).
+    default: op
+  hubcore.hardcore:
+    description: Ouvrir /hardcore et debannir des joueurs.
+    default: op
+  hubcore.combat:
+    description: Ouvrir /combat.
+    default: op
+  hubcore.bypass.delay:
+    description: Retour au Hub instantane. Donne manuellement (ne pas donner aux joueurs).
+    default: false
+  hubcore.hardcore.bypass:
+    description: Ne pas etre banni a la mort en Hardcore (admins/tests). Donne manuellement.
+    default: false
